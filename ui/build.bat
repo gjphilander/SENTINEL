@@ -1,0 +1,2 @@
+powershell -Command "(Get-Content 'C:\pinokio\api\SENTINEL\ui\src\components\AppModeNavigation.tsx') -replace '^        M$','        S' | Set-Content 'C:\pinokio\api\SENTINEL\ui\src\components\AppModeNavigation.tsx'"
+npm run build

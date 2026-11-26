@@ -24,7 +24,7 @@ export function SENTINELBrand({
         className={`${compact ? 'h-7 w-7 rounded-[7px] text-lg' : 'h-8 w-8 rounded-lg text-xl'} flex shrink-0 select-none items-center justify-center font-bold leading-none`}
         style={{ backgroundColor: 'var(--color-accent-blue)', color: '#ffffff' }}
       >
-        M
+        S
       </span>
       <>
         {!compact && (
