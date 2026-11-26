@@ -23,6 +23,22 @@ Open the cloned app in Pinokio and run **Install**. After installation, double-c
 
 ![SENTINEL v3.2.5 Studio with image references and a generated video](docs/images/chat-ui-november-2026.png)
 
+## Camera Movements
+
+![Camera movements prompt library with locked-off shots, pans, tilts and whip pans to insert into Studio](docs/images/camera-ui-november-2026.png)
+
+## Character Actions
+
+![Character actions prompt library with walking, running and locomotion prompts to insert into Studio](docs/images/actions-ui-november-2026.png)
+
+## Background Music
+
+![Background music prompt library with cinematic score presets to insert as a scene's background score](docs/images/music-ui-november-2026.png)
+
+## Scene Builder
+
+![Scene Builder wizard for selecting a venue, adding objects and characters, and generating a scene](docs/images/venues-ui-november-2026.png)
+
 ## Auto Captions
 
 ![Auto Captions panel showing style controls and a captioned video preview](docs/images/captions-ui-november-2026.png)
