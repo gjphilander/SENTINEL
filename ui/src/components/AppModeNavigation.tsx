@@ -1,0 +1,68 @@
+import { useStore } from '../stores/useStore'
+import type { AppMode } from '../types'
+
+const APP_MODES: Array<{ mode: AppMode; label: string }> = [
+  { mode: 'director', label: 'Director' },
+  { mode: 'studio', label: 'Studio' },
+  { mode: 'smart-shot-2', label: 'Smart Shot 2.0' },
+  { mode: 'editor', label: 'Editor' },
+]
+
+export function SENTINELBrand({
+  compact = false,
+  className = '',
+}: {
+  compact?: boolean
+  className?: string
+}) {
+  const appVersion = useStore(state => state.systemConfig?.app_version)
+
+  return (
+    <div className={`flex shrink-0 items-center gap-2 ${className}`}>
+      <span
+        aria-hidden="true"
+        className={`${compact ? 'h-7 w-7 rounded-[7px] text-lg' : 'h-8 w-8 rounded-lg text-xl'} flex shrink-0 select-none items-center justify-center font-bold leading-none`}
+        style={{ backgroundColor: 'var(--color-accent-blue)', color: '#ffffff' }}
+      >
+        M
+      </span>
+      <>
+        {!compact && (
+          <span className="text-sm font-semibold tracking-tight text-text-primary">SENTINEL</span>
+        )}
+        {appVersion && (
+          <span className={`${compact ? 'text-[9px]' : 'mt-0.5 text-[10px]'} whitespace-nowrap font-normal text-text-muted`}>v{appVersion}</span>
+        )}
+      </>
+    </div>
+  )
+}
+
+export function AppModeToggle({ size = 'md' }: { size?: 'sm' | 'md' }) {
+  const activeMode = useStore(state => state.sidebarMode)
+  const setSidebarMode = useStore(state => state.setSidebarMode)
+
+  return (
+    <div
+      className="flex max-w-full flex-wrap rounded-lg border border-border bg-bg-tertiary p-0.5"
+      role="group"
+      aria-label="Application mode"
+    >
+      {APP_MODES.map(({ mode, label }) => (
+        <button
+          key={mode}
+          type="button"
+          aria-pressed={activeMode === mode}
+          onClick={() => setSidebarMode(mode)}
+          className={`${size === 'sm' ? 'px-2 py-1 text-[11px]' : 'px-3 py-1 text-xs'} whitespace-nowrap rounded-md transition-all ${
+            activeMode === mode
+              ? 'bg-toggle-active text-white shadow-accent-glow'
+              : 'text-text-secondary hover:bg-bg-hover hover:text-text-primary'
+          }`}
+        >
+          {label}
+        </button>
+      ))}
+    </div>
+  )
+}

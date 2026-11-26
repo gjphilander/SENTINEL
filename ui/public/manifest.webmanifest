@@ -1,0 +1,25 @@
+{
+  "id": "/",
+  "name": "SENTINEL AI Studio",
+  "short_name": "SENTINEL",
+  "description": "Local AI video, image, and music studio",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#111316",
+  "theme_color": "#111316",
+  "icons": [
+    {
+      "src": "/sentinel-home-icon.png",
+      "sizes": "1254x1254",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/sentinel-home-icon.png",
+      "sizes": "1254x1254",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}
