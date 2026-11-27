@@ -1,7 +1,7 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useId, useState, type ReactNode } from 'react'
 import {
   X, LayoutDashboard, Bot, Clapperboard, Workflow, Scissors, Boxes, Globe,
-  Sparkles, HardDrive, Settings, Zap, Activity, Gift, Quote, ArrowRight,
+  Sparkles, HardDrive, Settings, Zap, Activity, Gift, ArrowRight,
   FolderOpen, PlayCircle, Play, Wand2,
 } from 'lucide-react'
 import { useStore } from '../../stores/useStore'
@@ -13,10 +13,9 @@ import type { AppMode } from '../../types'
 /** Latest output per workspace, just enough to render a real preview tile. */
 type WorkspacePreview = { url: string; type: 'video' | 'image' | 'audio' }
 
-/** Cycled per Recent Activity row so each entry reads as its own glowing
- *  color rather than being grouped by output type. */
+/** One color for each of the six visible Recent Activity rows. */
 const ACTIVITY_DOT_COLORS = [
-  '#38bdf8', '#c026d3', '#2dd4bf', '#f59e0b', '#a855f7', '#ef4444', '#84cc16', '#ec4899',
+  '#38bdf8', '#a855f7', '#a3e635', '#fb923c', '#2dd4bf', '#fb7185',
 ]
 
 /** Compact relative time for the activity feed: "2h ago", "3d ago". */
@@ -27,6 +26,50 @@ function relativeTime(epochSeconds: number): string {
   if (diff < 86400) return `${Math.floor(diff / 3600)}h ago`
   if (diff < 86400 * 30) return `${Math.floor(diff / 86400)}d ago`
   return `${Math.floor(diff / (86400 * 30))}mo ago`
+}
+
+function DashboardWaves({ color, endColor = color, className }: {
+  color: string; endColor?: string; className: string
+}) {
+  const gradientId = useId()
+  const stroke = `url(#${gradientId})`
+
+  return (
+    <svg aria-hidden="true" viewBox="0 0 224 36" preserveAspectRatio="none" className={className}>
+      <defs>
+        <linearGradient id={gradientId} x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0%" stopColor={color} stopOpacity="0" />
+          <stop offset="50%" stopColor={color} stopOpacity="0.9" />
+          <stop offset="100%" stopColor={endColor} stopOpacity="0" />
+        </linearGradient>
+      </defs>
+      <path d="M0 22 Q 28 4 56 22 T 112 22 T 168 22 T 224 22" fill="none" stroke={stroke} strokeWidth="2.5" />
+      <path d="M0 29 Q 28 15 56 29 T 112 29 T 168 29 T 224 29" fill="none" stroke={stroke} strokeWidth="1.5" opacity="0.5" />
+    </svg>
+  )
+}
+
+function DashboardPanel({ accent, children, className = '' }: {
+  accent: string; children: ReactNode; className?: string
+}) {
+  return (
+    <div
+      className={`relative isolate rounded-2xl border bg-bg-secondary p-4 ${className}`}
+      style={{ borderColor: `color-mix(in srgb, ${accent} 38%, var(--color-border))` }}
+    >
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 -z-10 overflow-hidden rounded-[inherit]"
+        style={{
+          background: `radial-gradient(ellipse 85% 85% at 64% 110%, color-mix(in srgb, ${accent} 38%, transparent), transparent 85%),
+            linear-gradient(145deg, color-mix(in srgb, ${accent} 15%, transparent), transparent 55%)`,
+        }}
+      >
+        <DashboardWaves color={accent} className="absolute inset-x-0 -bottom-1 h-12 w-full opacity-75" />
+      </div>
+      {children}
+    </div>
+  )
 }
 
 /** A single circular stat gauge, drawn with a conic-gradient ring so it
@@ -40,7 +83,7 @@ function StatRing({ percent, color, label, value }: { percent: number; color: st
         className="relative h-[72px] w-[72px] rounded-full flex items-center justify-center shrink-0"
         style={{ background: `conic-gradient(${color} ${pct * 3.6}deg, var(--color-bg-tertiary) 0deg)` }}
       >
-        <div className="h-[58px] w-[58px] rounded-full bg-bg-secondary flex items-center justify-center">
+        <div className="h-[58px] w-[58px] rounded-full bg-[light-dark(var(--color-bg-secondary),#060d17)] flex items-center justify-center">
           <span className="text-[13px] font-semibold text-text-primary tabular-nums">{value}</span>
         </div>
       </div>
@@ -182,7 +225,7 @@ export function Dashboard() {
   return (
     <div className="fixed inset-0 z-[60] flex bg-bg-primary text-text-primary">
       {/* Nav rail — SENTINEL's own real destinations, not the app's studio sidecar. */}
-      <aside className="hidden md:flex w-56 shrink-0 flex-col bg-bg-secondary">
+      <aside className="hidden md:flex w-56 shrink-0 flex-col bg-[light-dark(var(--color-bg-primary),#040811)]">
         {/* Header — real logo badge, glow bookends the footer below */}
         <div className="relative flex flex-col items-center gap-1 overflow-hidden px-4 pb-5 pt-6 text-center">
           <div
@@ -214,17 +257,7 @@ export function Dashboard() {
           />
           <span className="relative text-[11px] font-bold text-accent-blue">Version {appVersion || '1.0.0'}</span>
           <span className="relative text-[10px] italic text-text-muted">Evolving. Always.</span>
-          <svg viewBox="0 0 224 36" preserveAspectRatio="none" className="relative mt-2 h-8 w-full">
-            <defs>
-              <linearGradient id="dashboardFooterWave" x1="0" y1="0" x2="1" y2="0">
-                <stop offset="0%" stopColor="var(--color-accent-blue)" stopOpacity="0" />
-                <stop offset="50%" stopColor="var(--color-accent-blue)" stopOpacity="0.9" />
-                <stop offset="100%" stopColor="#a855f7" stopOpacity="0" />
-              </linearGradient>
-            </defs>
-            <path d="M0 22 Q 28 4 56 22 T 112 22 T 168 22 T 224 22" fill="none" stroke="url(#dashboardFooterWave)" strokeWidth="2.5" />
-            <path d="M0 29 Q 28 15 56 29 T 112 29 T 168 29 T 224 29" fill="none" stroke="url(#dashboardFooterWave)" strokeWidth="1.5" opacity="0.5" />
-          </svg>
+          <DashboardWaves color="var(--color-accent-blue)" endColor="#a855f7" className="relative mt-2 h-8 w-full" />
         </div>
       </aside>
 
@@ -257,7 +290,10 @@ export function Dashboard() {
                 className="absolute inset-0 h-full w-full object-cover select-none"
               />
             </div>
-            <div className="rounded-2xl border border-border p-4 flex flex-col gap-3 bg-bg-secondary">
+            <div
+              className="rounded-2xl border border-border p-4 flex flex-col gap-3"
+              style={{ background: 'linear-gradient(155deg, light-dark(var(--color-bg-secondary), #071422), light-dark(var(--color-bg-primary), #03060c) 78%)' }}
+            >
               <div className="flex items-center gap-2 text-[12px] font-medium text-text-secondary">
                 <Activity size={14} /> System Overview
               </div>
@@ -271,7 +307,7 @@ export function Dashboard() {
           </div>
 
           {/* Quick actions */}
-          <div className="rounded-2xl border border-border p-4 bg-bg-secondary">
+          <DashboardPanel accent="#38bdf8">
             <div className="flex items-center gap-2 text-[12px] font-medium text-text-secondary mb-3">
               <Zap size={14} /> Quick Actions
             </div>
@@ -298,11 +334,11 @@ export function Dashboard() {
                 </button>
               ))}
             </div>
-          </div>
+          </DashboardPanel>
 
           {/* Workspaces + recent activity */}
           <div className="grid grid-cols-1 lg:grid-cols-[2fr_1fr] gap-4">
-            <div className="rounded-2xl border border-border p-4 bg-bg-secondary">
+            <DashboardPanel accent="#2dd4bf">
               <div className="flex items-center gap-2 text-[12px] font-medium text-text-secondary mb-3">
                 <FolderOpen size={14} /> Your Workspaces
               </div>
@@ -335,8 +371,8 @@ export function Dashboard() {
                   })}
                 </div>
               )}
-            </div>
-            <div className="rounded-2xl border border-border p-4 bg-bg-secondary flex flex-col gap-2.5">
+            </DashboardPanel>
+            <DashboardPanel accent="#a855f7" className="flex flex-col gap-2.5">
               <div className="flex items-center gap-2 text-[12px] font-medium text-text-secondary">
                 <Activity size={14} /> Recent Activity
               </div>
@@ -347,21 +383,20 @@ export function Dashboard() {
                 return (
                   <div key={o.id ?? o.url} className="flex items-center gap-2 text-[12px]">
                     <span
-                      className="h-2.5 w-2.5 rounded-full shrink-0"
+                      className="size-4 rounded-full shrink-0"
                       style={{ background: dotColor, boxShadow: `0 0 6px ${dotColor}` }}
                     />
                     <span className="truncate flex-1 text-text-secondary">{o.name}</span>
                     <span className="text-[10px] text-text-muted shrink-0">{relativeTime(o.created_at)}</span>
                   </div>
                 )
-              })
-              ))}
-            </div>
+              })}
+            </DashboardPanel>
           </div>
 
-          {/* What's new + tagline */}
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
-            <div className="rounded-2xl border border-border p-4 bg-bg-secondary flex items-start gap-3">
+          {/* What's new + quote */}
+          <div className="grid grid-cols-1 lg:grid-cols-[2fr_1fr] gap-4">
+            <DashboardPanel accent="#f59e0b" className="flex items-start gap-3">
               <Gift size={20} className="text-accent-blue shrink-0 mt-0.5" />
               <div>
                 <div className="flex items-center gap-2 text-[12px] font-medium text-text-secondary mb-1">
@@ -375,13 +410,23 @@ export function Dashboard() {
                   and its own update channel, carrying every feature forward.
                 </p>
               </div>
-            </div>
-            <div className="rounded-2xl border border-border p-4 bg-bg-secondary flex items-center gap-3">
-              <Quote size={24} className="text-accent-blue/50 shrink-0" />
-              <p className="text-[13px] italic text-text-secondary">
-                "Intelligence that never loses sight." <span className="not-italic text-text-muted">— SENTINEL</span>
-              </p>
-            </div>
+            </DashboardPanel>
+            <figure className="relative isolate flex min-h-[142px] min-w-0 items-center overflow-hidden rounded-2xl border border-[#5875ae] bg-[#071225] px-10 py-10 sm:pl-12">
+              <img
+                src="/dashboard-quote.webp"
+                alt=""
+                className="pointer-events-none absolute inset-0 -z-20 size-full select-none object-cover object-right"
+              />
+              <div aria-hidden="true" className="absolute inset-0 -z-10 bg-linear-to-r from-[#051023]/85 via-[#051023]/25 to-transparent" />
+              <span aria-hidden="true" className="absolute top-3 left-4 font-serif text-[64px] leading-none text-[#9bbaf3]/40">“</span>
+              <span aria-hidden="true" className="absolute top-3 right-4 font-serif text-[64px] leading-none text-[#b6b7ed]/45">”</span>
+              <div className="max-w-[min(100%,16rem)] pr-3 text-slate-50 sm:pr-0">
+                <blockquote className="text-[15px] leading-snug font-medium italic [text-shadow:0_1px_3px_#041023]">
+                  “Dream it. Build it. Create it.”
+                </blockquote>
+                <span className="mt-2.5 block text-[12px]">— SENTINEL</span>
+              </div>
+            </figure>
           </div>
         </main>
       </div>

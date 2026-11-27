@@ -1,4 +1,5 @@
 cd /d C:\pinokio\api\SENTINEL
+Set-Location -LiteralPath 'C:\pinokio\api\SENTINEL.git'
 git add -A
-git commit -m "Fix SmartShot brand references and logo badge letter"
-git push
+git commit -m "Refresh SENTINEL dashboard styling"
+git push origin main
