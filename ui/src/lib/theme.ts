@@ -54,9 +54,9 @@ export const FAMILIES: ThemeFamily[] = [
     id: 'sentinel',
     label: 'Sentinel',
     description:
-      'Default. Deep slate-navy surfaces with cyan-teal highlights; cool paper and deep teal in daylight.',
-    dark: { id: 'sentinel', swatch: { bg: '#0a1420', surface: '#101b28', accent: '#2dd4bf' } },
-    light: { id: 'sentinel-daylight', swatch: { bg: '#dde6ea', surface: '#e9f1f3', accent: '#0f766e' } },
+      'Default. Deep slate-navy surfaces with magenta highlights; cool paper and deep magenta in daylight.',
+    dark: { id: 'sentinel', swatch: { bg: '#0a1420', surface: '#101b28', accent: '#d946ef' } },
+    light: { id: 'sentinel-daylight', swatch: { bg: '#dde6ea', surface: '#e9f1f3', accent: '#a21caf' } },
   },
   {
     id: 'graphite-studio',

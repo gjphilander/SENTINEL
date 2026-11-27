@@ -150,28 +150,28 @@
   --color-text-primary: #eef4f6;
   --color-text-secondary: #b9c8d1;
   --color-text-muted: #9fb0ba;
-  --color-accent-blue: #2dd4bf;
-  --color-accent-blue-hover: #5eead4;
+  --color-accent-blue: #d946ef;
+  --color-accent-blue-hover: #e879f9;
   --color-accent-green: #7dccb1;
   --color-accent-green-hover: #9be0c5;
-  --color-accent-warm: #2dd4bf;
-  --color-accent-warm-hover: #5eead4;
-  --color-accent-cool-from: #5fa8d3;
-  --color-accent-cool-to: #5fa8d3;
-  --color-gradient-cta-from: #2dd4bf;
-  --color-gradient-cta-to: #2dd4bf;
-  --color-gradient-toggle-from: #2dd4bf;
-  --color-gradient-toggle-to: #2dd4bf;
-  --color-gradient-active-frame-from: #2dd4bf;
-  --color-gradient-active-frame-to: #2dd4bf;
+  --color-accent-warm: #d946ef;
+  --color-accent-warm-hover: #e879f9;
+  --color-accent-cool-from: #d946ef;
+  --color-accent-cool-to: #d946ef;
+  --color-gradient-cta-from: #d946ef;
+  --color-gradient-cta-to: #d946ef;
+  --color-gradient-toggle-from: #d946ef;
+  --color-gradient-toggle-to: #d946ef;
+  --color-gradient-active-frame-from: #d946ef;
+  --color-gradient-active-frame-to: #d946ef;
   --color-media-canvas: #0a1420;
   --shadow-accent-glow: 0 0 0 transparent;
   --shadow-active-ring: 0 0 0 transparent;
-  --graphite-on-accent: #04221c;
+  --graphite-on-accent: #2b0a28;
   --graphite-on-success: #0c211b;
 }
 
-/* Sentinel's daylight companion keeps the teal identity in a cool, bright
+/* Sentinel's daylight companion keeps the magenta identity in a cool, bright
  * surface set. */
 [data-theme="sentinel-daylight"] {
   color-scheme: light;
@@ -185,20 +185,20 @@
   --color-text-primary: #16262a;
   --color-text-secondary: #3d5257;
   --color-text-muted: #45585d;
-  --color-accent-blue: #0f766e;
-  --color-accent-blue-hover: #0b5c56;
+  --color-accent-blue: #a21caf;
+  --color-accent-blue-hover: #86198f;
   --color-accent-green: #12664f;
   --color-accent-green-hover: #0c513e;
-  --color-accent-warm: #0f766e;
-  --color-accent-warm-hover: #0b5c56;
-  --color-accent-cool-from: #3f6f93;
-  --color-accent-cool-to: #3f6f93;
-  --color-gradient-cta-from: #0f766e;
-  --color-gradient-cta-to: #0f766e;
-  --color-gradient-toggle-from: #0f766e;
-  --color-gradient-toggle-to: #0f766e;
-  --color-gradient-active-frame-from: #0f766e;
-  --color-gradient-active-frame-to: #0f766e;
+  --color-accent-warm: #a21caf;
+  --color-accent-warm-hover: #86198f;
+  --color-accent-cool-from: #a21caf;
+  --color-accent-cool-to: #a21caf;
+  --color-gradient-cta-from: #a21caf;
+  --color-gradient-cta-to: #a21caf;
+  --color-gradient-toggle-from: #a21caf;
+  --color-gradient-toggle-to: #a21caf;
+  --color-gradient-active-frame-from: #a21caf;
+  --color-gradient-active-frame-to: #a21caf;
   --color-indicator-success: #15803d;
   --color-indicator-warning: #b45309;
   --color-chip-yellow: #a16207;

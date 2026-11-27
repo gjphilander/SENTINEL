@@ -4,6 +4,14 @@ import { useStore } from '../../stores/useStore'
 
 const buttonClass = 'inline-flex items-center gap-1.5 rounded-md px-2.5 py-1.5 text-xs font-medium transition-colors'
 
+/** Cycled across each prompt-library "Type" (category group) so every
+ *  section reads as its own glowing color, matching the Dashboard's Quick
+ *  Action cards — just without an icon, since these are text prompts. */
+const TYPE_COLORS = [
+  '#38bdf8', '#c026d3', '#2dd4bf', '#f59e0b', '#22d3ee', '#a855f7',
+  '#ef4444', '#84cc16', '#ec4899', '#6366f1', '#14b8a6', '#eab308',
+]
+
 export type PromptLibraryGroup = {
   title: string
   entries: readonly (readonly [name: string, direction: string])[]
@@ -94,40 +102,59 @@ export function PromptLibraryPanel({
       <div ref={resultsRef} className="min-h-0 flex-1 overflow-y-auto px-3 py-4 md:px-5">
         <div className="mx-auto max-w-6xl space-y-5">
           {visibleGroups.length === 0 && <p className="text-sm text-text-secondary">No prompts match your search.</p>}
-          {visibleGroups.map(group => (
-            <section key={group.title}>
-              <h3 className="mb-2 text-xs font-semibold text-text-primary">{group.title}</h3>
-              <div className="grid gap-2 xl:grid-cols-2">
-                {group.entries.map(([name, direction]) => {
-                  const prompt = formatPrompt ? formatPrompt(name, direction) : direction
-                  return (
-                    <article key={name} className="flex flex-col rounded-lg border border-border bg-bg-secondary p-3">
-                      <h4 className="text-sm font-medium text-text-primary">{name}</h4>
-                      <p className="mt-1 grow text-xs leading-relaxed text-text-secondary">{direction}</p>
-                      <div className="mt-2 flex flex-wrap gap-2">
-                        <button
-                          type="button"
-                          aria-label={`Copy ${name}`}
-                          onClick={() => void copyPrompt(name, prompt)}
-                          className={`${buttonClass} border border-border text-text-secondary hover:bg-bg-hover hover:text-text-primary`}
-                        >
-                          <Copy size={12} aria-hidden="true" /> Copy
-                        </button>
-                        <button
-                          type="button"
-                          aria-label={`Insert ${name} into Studio`}
-                          onClick={() => insertPrompt(name, prompt, group.title)}
-                          className={`${buttonClass} bg-accent-blue/10 text-accent-blue hover:bg-accent-blue/20`}
-                        >
-                          <Plus size={13} aria-hidden="true" /> Insert
-                        </button>
-                      </div>
-                    </article>
-                  )
-                })}
-              </div>
-            </section>
-          ))}
+          {visibleGroups.map(group => {
+            // Keyed to the group's position in the full, unfiltered list so a
+            // type keeps its own color even once search/category narrows
+            // the page down to just that one section.
+            const stableIndex = groups.findIndex(g => g.title === group.title)
+            const color = TYPE_COLORS[(stableIndex < 0 ? 0 : stableIndex) % TYPE_COLORS.length]
+            return (
+              <section key={group.title}>
+                <h3 className="mb-2 flex items-center gap-2 text-xs font-semibold" style={{ color }}>
+                  <span className="h-1.5 w-1.5 rounded-full" style={{ background: color, boxShadow: `0 0 6px ${color}` }} />
+                  {group.title}
+                </h3>
+                <div className="grid gap-2 xl:grid-cols-2">
+                  {group.entries.map(([name, direction]) => {
+                    const prompt = formatPrompt ? formatPrompt(name, direction) : direction
+                    return (
+                      <article
+                        key={name}
+                        className="flex flex-col rounded-lg p-3"
+                        style={{
+                          background: `radial-gradient(circle at 15% 0%, color-mix(in srgb, ${color} 22%, transparent) 0%, transparent 65%), var(--color-bg-secondary)`,
+                          border: `1px solid color-mix(in srgb, ${color} 45%, transparent)`,
+                          boxShadow: `0 0 10px color-mix(in srgb, ${color} 18%, transparent)`,
+                        }}
+                      >
+                        <h4 className="text-sm font-medium text-text-primary">{name}</h4>
+                        <p className="mt-1 grow text-xs leading-relaxed text-text-secondary">{direction}</p>
+                        <div className="mt-2 flex flex-wrap gap-2">
+                          <button
+                            type="button"
+                            aria-label={`Copy ${name}`}
+                            onClick={() => void copyPrompt(name, prompt)}
+                            className={`${buttonClass} border border-border text-text-secondary hover:bg-bg-hover hover:text-text-primary`}
+                          >
+                            <Copy size={12} aria-hidden="true" /> Copy
+                          </button>
+                          <button
+                            type="button"
+                            aria-label={`Insert ${name} into Studio`}
+                            onClick={() => insertPrompt(name, prompt, group.title)}
+                            className={`${buttonClass} font-semibold text-white`}
+                            style={{ background: `color-mix(in srgb, ${color} 55%, transparent)` }}
+                          >
+                            <Plus size={13} aria-hidden="true" /> Insert
+                          </button>
+                        </div>
+                      </article>
+                    )
+                  })}
+                </div>
+              </section>
+            )
+          })}
         </div>
       </div>
     </section>

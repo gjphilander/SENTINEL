@@ -20,6 +20,7 @@ const SettingsDrawer = lazy(() => import('./components/SettingsDrawer/SettingsDr
 const LoraBrowser = lazy(() => import('./components/LoraBrowser/LoraBrowser').then(module => ({default: module.LoraBrowser})))
 const DirectorDashboard = lazy(() => import('./components/DirectorDashboard/DirectorDashboard').then(module => ({default: module.DirectorDashboard})))
 const StorageDashboard = lazy(() => import('./components/StorageDashboard/StorageDashboard').then(module => ({default: module.StorageDashboard})))
+const Dashboard = lazy(() => import('./components/Dashboard/Dashboard').then(module => ({default: module.Dashboard})))
 const RetakeDialog = lazy(() => import('./components/RetakeDialog').then(module => ({default: module.RetakeDialog})))
 const RecipesOverlay = lazy(() => import('./components/Recipes/RecipesOverlay').then(module => ({default: module.RecipesOverlay})))
 const EditorWorkspace = lazy(() => import('./editor/EditorWorkspace').then(module => ({default: module.EditorWorkspace})))
@@ -46,6 +47,7 @@ function App() {
   const loraBrowserOpen = useStore(s => s.loraBrowserOpen)
   const dashboardOpen = useStore(s => s.dashboardOpen)
   const storageOpen = useStore(s => s.storageDashboardOpen)
+  const dashboardHomeOpen = useStore(s => s.dashboardHomeOpen)
   const recipesOpen = useStore(s => s.recipesOpen)
   const retakeOpen = useStore(s => s.retakeDialogOpen)
   const controlsReady = useStore(s => s.modelsLoaded && !s.modelsLoading && !s.modelsLoadError)
@@ -155,6 +157,7 @@ function App() {
       <DeferredPanel active={loraBrowserOpen}><LoraBrowser /></DeferredPanel>
       <DeferredPanel active={dashboardOpen}><DirectorDashboard /></DeferredPanel>
       <DeferredPanel active={storageOpen}><StorageDashboard /></DeferredPanel>
+      <DeferredPanel active={dashboardHomeOpen}><Dashboard /></DeferredPanel>
       <DeferredPanel active={recipesOpen}><RecipesOverlay /></DeferredPanel>
       <DeferredPanel active={retakeOpen}><RetakeDialog /></DeferredPanel>
       {worldsOpen && (

@@ -1,14 +1,16 @@
-import { Settings, X } from 'lucide-react'
+import { LayoutDashboard, Settings, X } from 'lucide-react'
 import { AppModeToggle, SENTINELBrand } from '../AppModeNavigation'
 
 export function SidebarHeader({
   mobile = false,
   onSettings,
   onClose,
+  onDashboard,
 }: {
   mobile?: boolean
   onSettings: () => void
   onClose: () => void
+  onDashboard?: () => void
 }) {
   const size = mobile ? 'sm' : 'md'
 
@@ -18,6 +20,17 @@ export function SidebarHeader({
         <SENTINELBrand compact={mobile} />
         <div className="flex max-w-full flex-wrap items-center gap-2">
           <AppModeToggle size={size} />
+          {onDashboard && (
+            <button
+              type="button"
+              onClick={onDashboard}
+              aria-label="Dashboard"
+              title="Dashboard"
+              className="shrink-0 rounded-lg p-1.5 text-text-secondary transition-colors hover:bg-bg-hover hover:text-text-primary"
+            >
+              <LayoutDashboard size={16} />
+            </button>
+          )}
           <button
             type="button"
             onClick={mobile ? onClose : onSettings}

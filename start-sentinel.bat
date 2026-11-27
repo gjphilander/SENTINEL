@@ -3,7 +3,7 @@ setlocal EnableExtensions DisableDelayedExpansion
 set "APP=%~dp0app"
 set "RUNTIME=%APP%\env-xpu"
 set "STAGE=%APP%\env-xpu.sentinel-copy"
-set "SOURCE=%~dp0\SENTINEL\app\env-xpu"
+set "SOURCE=%~dp0\SENTINEL.git\app\env-xpu"
 if not exist "%APP%\launch.py" goto wrong_folder
 if exist "%RUNTIME%\Scripts\python.exe" goto launch
 if exist "%RUNTIME%\" goto partial
@@ -41,13 +41,13 @@ popd
 echo The local Intel GPU check failed. Review the error above.
 goto failed
 :wrong_folder
-echo Place this launcher beside VERSION in the SENTINEL 1.0.0 folder.
+echo Place this launcher beside VERSION in the SENTINEL.git 1.0.0 folder.
 goto failed
 :partial
 echo A local env-xpu folder exists without Scripts\python.exe. Inspect it before retrying.
 goto failed
 :missing
-echo The one-time setup requires the original SENTINEL\app\env-xpu folder.
+echo The one-time setup requires the original SENTINEL.git\app\env-xpu folder.
 goto failed
 :copy_failed
 echo Runtime copy did not finish. Check free space and the copy output, then run this file again.

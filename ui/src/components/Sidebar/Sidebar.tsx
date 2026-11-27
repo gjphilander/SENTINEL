@@ -70,6 +70,7 @@ function inputRevealBounds(input: HTMLElement) {
 
 export function Sidebar({ onOpenWorlds, embedded = false }: { onOpenWorlds?: () => void; embedded?: boolean } = {}) {
   const toggleSettings = useStore(s => s.toggleSettings)
+  const setDashboardHomeOpen = useStore(s => s.setDashboardHomeOpen)
   const generationMode = useStore(s => s.generationMode)
   const imageMode = useStore(s => s.params.image_mode)
   const modelOptions = useStore(s => s.modelOptions)
@@ -401,7 +402,7 @@ export function Sidebar({ onOpenWorlds, embedded = false }: { onOpenWorlds?: () 
           data-keyboard-open={visibleViewport?.keyboardOpen ?? false}
           className={`sentinel-sidebar fixed top-0 h-dvh w-[380px] max-w-[94vw] bg-bg-secondary border-r border-border z-50 flex flex-col transition-[left] duration-300 ease-in-out ${sidebarOpen ? 'left-0' : '-left-full'}`}>
           {/* Header */}
-          <SidebarHeader mobile onSettings={toggleSettings} onClose={() => setSidebarOpen(false)} />
+          <SidebarHeader mobile onSettings={toggleSettings} onClose={() => setSidebarOpen(false)} onDashboard={() => { setSidebarOpen(false); setDashboardHomeOpen(true) }} />
           <StartupStatus />
           {isDirector ? <Suspense fallback={<p role="status" className="m-3 text-xs text-text-muted">Loading Director…</p>}><DirectorChat /></Suspense> : studioControls}
           <div className="studio-hardware shrink-0"><HardwareStatusBar /></div>
@@ -414,7 +415,7 @@ export function Sidebar({ onOpenWorlds, embedded = false }: { onOpenWorlds?: () 
   return (
     <aside ref={setSidebarElement} className="sentinel-sidebar w-[420px] h-full bg-bg-secondary border-r border-border flex flex-col shrink-0">
       {/* Header */}
-      <SidebarHeader onSettings={toggleSettings} onClose={() => setSidebarOpen(false)} />
+      <SidebarHeader onSettings={toggleSettings} onClose={() => setSidebarOpen(false)} onDashboard={() => setDashboardHomeOpen(true)} />
       <StartupStatus />
       {isDirector ? <Suspense fallback={<p role="status" className="m-3 text-xs text-text-muted">Loading Director…</p>}><DirectorChat /></Suspense> : studioControls}
       <div className="studio-hardware shrink-0"><HardwareStatusBar /></div>
