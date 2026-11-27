@@ -5,6 +5,7 @@ import { appendDetailedDescription, detailedDescriptionField } from './detailedD
 export function ActionPromptPanel() {
   return (
     <PromptLibraryPanel
+      library="actions"
       title="Character actions"
       categoryLabel="Action category"
       groups={actionPromptGroups}

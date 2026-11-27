@@ -4,6 +4,7 @@ import { insertMusicPrompt, musicModifierGroup, musicPromptField, musicPromptGro
 export function MusicPromptPanel() {
   return (
     <PromptLibraryPanel
+      library="music"
       title="Background music"
       categoryLabel="Music category"
       groups={musicPromptGroups}

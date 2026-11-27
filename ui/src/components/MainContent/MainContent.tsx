@@ -8,6 +8,7 @@ import { VideoCompressionPanel } from './VideoCompressionPanel'
 import { OllamaChatPanel } from './OllamaChatPanel'
 import { CameraPromptPanel } from './CameraPromptPanel'
 import { ActionPromptPanel } from './ActionPromptPanel'
+import { NegativePromptPanel } from './NegativePromptPanel'
 import { MusicPromptPanel } from './MusicPromptPanel'
 import { VenueScenePanel } from './VenueScenePanel'
 import { ThumbnailGallery } from './ThumbnailGallery'
@@ -32,6 +33,7 @@ const TOOL_ACCENTS: Partial<Record<MediaFilter, string>> = {
   chat: '#a78bfa',
   camera: '#2dd4bf',
   actions: '#fb923c',
+  'negative-prompts': '#f87171',
   music: '#f472b6',
   venues: '#a3e635',
   captions: '#facc15',
@@ -1107,7 +1109,7 @@ export function MainContent() {
       <div className="px-2 md:px-6 py-2 md:py-3 border-b border-border flex items-center justify-between gap-2">
         <TabFilter />
         <div className="flex items-center gap-2 shrink-0">
-          {mediaFilter !== 'chat' && mediaFilter !== 'camera' && mediaFilter !== 'actions' && mediaFilter !== 'music' && mediaFilter !== 'venues' && <>
+          {mediaFilter !== 'chat' && mediaFilter !== 'camera' && mediaFilter !== 'actions' && mediaFilter !== 'negative-prompts' && mediaFilter !== 'music' && mediaFilter !== 'venues' && <>
             <div className="hidden text-xs text-text-muted xl:block">
               {outputsTotal > rootOutputsLoaded
                 ? `${rootOutputsLoaded} / ${outputsTotal} outputs`
@@ -1127,7 +1129,7 @@ export function MainContent() {
             <WorkspaceSelector />
           </>}
           {!isMobile && <GlobalQueuePopover />}
-          {mediaFilter !== 'captions' && mediaFilter !== 'camera' && mediaFilter !== 'actions' && mediaFilter !== 'music' && mediaFilter !== 'venues' && (outputs.length > 0 || outputsLoading) && (
+          {mediaFilter !== 'captions' && mediaFilter !== 'camera' && mediaFilter !== 'actions' && mediaFilter !== 'negative-prompts' && mediaFilter !== 'music' && mediaFilter !== 'venues' && (outputs.length > 0 || outputsLoading) && (
             <button
               type="button"
               aria-label={thumbnailsOpen ? 'Hide thumbnails' : 'Show thumbnails'}
@@ -1170,6 +1172,8 @@ export function MainContent() {
           <CameraPromptPanel />
         ) : mediaFilter === 'actions' ? (
           <ActionPromptPanel />
+        ) : mediaFilter === 'negative-prompts' ? (
+          <NegativePromptPanel />
         ) : mediaFilter === 'music' ? (
           <MusicPromptPanel />
         ) : mediaFilter === 'venues' ? (

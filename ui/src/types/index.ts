@@ -1067,7 +1067,7 @@ export interface EditorExportCapabilities {
   recommended: EditorExportSettings['encoder']
 }
 
-export type MediaFilter = 'all' | 'images' | 'videos' | 'audio' | 'avatars' | 'multiclip' | 'favorites' | 'compress' | 'chat' | 'camera' | 'actions' | 'music' | 'venues' | 'captions'
+export type MediaFilter = 'all' | 'images' | 'videos' | 'audio' | 'avatars' | 'multiclip' | 'favorites' | 'compress' | 'chat' | 'camera' | 'actions' | 'negative-prompts' | 'music' | 'venues' | 'captions'
 export type AspectRatio = 'auto' | '21:9' | '16:9' | '9:16' | '1:1' | '4:3' | '3:4'
 export type ResolutionPreset = 'auto' | '480p' | '540p' | '720p' | '768p' | '1080p' | '1k' | '2k' | '4k'
 export type ScailResolutionProfile = '480p' | '512p' | '704p'
@@ -1984,6 +1984,8 @@ export interface SystemStats {
     percent: number
     /** NVML / nvidia-smi compute utilization, kept for the tooltip. */
     compute_percent?: number
+    /** GPU core temperature from NVML, when exposed by the active hardware. */
+    temperature_celsius?: number | null
     vram_used_gb: number
     vram_total_gb: number
     vram_percent: number

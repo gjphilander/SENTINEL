@@ -1540,6 +1540,48 @@ export async function directorV2Plan(params: DirectorV2PlanRequest): Promise<Dir
 
 // --- Presets ---
 
+export type PromptLibrary = 'camera' | 'actions' | 'negative-prompts' | 'music'
+
+export interface CustomPromptType {
+  id: number
+  category: string
+  name: string
+  direction: string
+}
+
+export async function fetchCustomPromptTypes(library: PromptLibrary): Promise<CustomPromptType[]> {
+  const types = await getJson<CustomPromptType[]>(`${BASE}/api/v1/prompt-library/${library}`, 'Could not load custom types.')
+  if (!Array.isArray(types)) throw new Error('Could not load custom types.')
+  return types
+}
+
+export async function saveCustomPromptType(
+  library: PromptLibrary, type: Omit<CustomPromptType, 'id'>, id?: number,
+): Promise<CustomPromptType> {
+  const editing = id !== undefined
+  const url = `${BASE}/api/v1/prompt-library/${library}${editing ? `/${id}` : ''}`
+  const response = await fetch(url, {
+    method: editing ? 'PUT' : 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(type),
+  })
+  if (response.status === 409) throw new Error('This category already has a type with that name.')
+  if (response.status === 405 || (!editing && response.status === 404)) {
+    throw new Error('Saving custom types requires the updated SENTINEL server. Restart SENTINEL and try again.')
+  }
+  if (response.status === 404) throw new Error('This custom type no longer exists. Reopen the library to refresh it.')
+  if (!response.ok) throw new Error('Could not save the custom type. Try again.')
+  return response.json()
+}
+
+export async function deleteCustomPromptType(library: PromptLibrary, id: number): Promise<void> {
+  const response = await fetch(`${BASE}/api/v1/prompt-library/${library}/${id}`, { method: 'DELETE' })
+  if (response.status === 404 || response.status === 405) {
+    throw new Error('Deleting custom types requires the updated SENTINEL server. Restart SENTINEL and try again.')
+  }
+  if (!response.ok) throw new Error('Could not delete the custom type. Try again.')
+}
+
 export interface GenerationPreset {
   id: string
   builtin?: boolean

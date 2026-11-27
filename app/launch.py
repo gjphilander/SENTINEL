@@ -418,6 +418,7 @@ from fastapi.responses import FileResponse, JSONResponse, Response, StreamingRes
 from fastapi.middleware.cors import CORSMiddleware
 from services.access_log_filter import install_quiet_access_filter
 from services.http_runtime import configure_http_runtime
+from services.prompt_library import create_prompt_library_router
 from services.ui_delivery import UIStartupGZipMiddleware
 
 # Uvicorn's logging configuration replaces handlers but retains logger-level
@@ -439,6 +440,7 @@ _APP_VERSION = _read_app_version()
 api = FastAPI(title="SENTINEL API", version=_APP_VERSION or "unknown")
 api.add_middleware(UIStartupGZipMiddleware)
 api.add_event_handler("startup", configure_http_runtime)
+api.include_router(create_prompt_library_router(Path(__file__).resolve().parent / "settings" / "prompt_library.sqlite3"))
 
 # Upload size caps — enforced in upload handlers. Tuned for real-world
 # media the app actually ingests; anything larger is almost certainly

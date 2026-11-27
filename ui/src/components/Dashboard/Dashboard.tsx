@@ -1,15 +1,16 @@
 import { useEffect, useState, type ReactNode } from 'react'
 import {
   X, LayoutDashboard, Bot, Clapperboard, Workflow, Scissors, Boxes, Globe,
-  Sparkles, HardDrive, Settings, Zap, Activity, Gift, ArrowRight,
-  FolderOpen, PlayCircle, Play, Wand2,
+  BookOpen, HardDrive, Settings, Zap, Activity, Gift, ArrowRight, MessageCircle,
+  Camera, PersonStanding, Ban, Music, MapPin,
+  FolderOpen, ImagePlus, PlayCircle, Play,
 } from 'lucide-react'
 import { useStore } from '../../stores/useStore'
 import { GlobalQueuePopover } from '../GlobalQueuePopover'
 import { PanelWaves } from '../shared/PanelWaves'
 import { fetchOutputs } from '../../api/client'
 import { getVideoPosterUrl } from '../../lib/thumbnailCache'
-import type { AppMode } from '../../types'
+import type { AppMode, MediaFilter } from '../../types'
 
 /** Latest output per workspace, just enough to render a real preview tile. */
 type WorkspacePreview = { url: string; type: 'video' | 'image' | 'audio' }
@@ -105,7 +106,7 @@ function NavButton({ icon: Icon, label, active, onClick }: {
 /**
  * SENTINEL's home dashboard — an at-a-glance landing screen inspired by the
  * project's own concept mockup, built entirely from real app state (no
- * invented features): live GPU/CPU/RAM/VRAM gauges, quick links into the
+ * invented features): live GPU-temperature/CPU/RAM/VRAM gauges, quick links into the
  * app's actual modes and panels, real workspaces, and the real recent
  * output history. Opened as a full-screen overlay (same convention as the
  * Storage Manager / LoRA Browser), not a replacement for the Studio view.
@@ -114,6 +115,10 @@ export function Dashboard() {
   const open = useStore(s => s.dashboardHomeOpen)
   const setOpen = useStore(s => s.setDashboardHomeOpen)
   const setSidebarMode = useStore(s => s.setSidebarMode)
+  const setSidebarOpen = useStore(s => s.setSidebarOpen)
+  const setGenerationMode = useStore(s => s.setGenerationMode)
+  const setStudioImageWorkflow = useStore(s => s.setStudioImageWorkflow)
+  const setMediaFilter = useStore(s => s.setMediaFilter)
   const setSettingsOpen = useStore(s => s.setSettingsOpen)
   const setLoraBrowserOpen = useStore(s => s.setLoraBrowserOpen)
   const setRecipesOpen = useStore(s => s.setRecipesOpen)
@@ -166,6 +171,19 @@ export function Dashboard() {
   if (!open) return null
 
   const goMode = (mode: AppMode) => { setSidebarMode(mode); setOpen(false) }
+  const openStudioCreation = (mode: 'video' | 'image') => {
+    setSidebarMode('studio')
+    if (mode === 'image') setStudioImageWorkflow('generate')
+    else setGenerationMode('video')
+    setMediaFilter(mode === 'image' ? 'images' : 'videos')
+    setSidebarOpen(true)
+    setOpen(false)
+  }
+  const openStudioTool = (filter: MediaFilter) => {
+    setSidebarMode('studio')
+    setMediaFilter(filter)
+    setOpen(false)
+  }
   const openLoras = () => { setLoraBrowserOpen(true); setOpen(false) }
   const openRecipes = () => { setRecipesOpen(true); setOpen(false) }
   const openStorage = () => { setStorageDashboardOpen(true); setOpen(false) }
@@ -188,18 +206,24 @@ export function Dashboard() {
     { icon: Scissors, label: 'Editor', onClick: () => goMode('editor') },
     { icon: Boxes, label: 'LoRA Browser', onClick: openLoras },
     ...(worldsEnabled ? [{ icon: Globe, label: 'Worlds', onClick: openWorlds }] : []),
-    { icon: Sparkles, label: 'Recipes', onClick: openRecipes },
+    { icon: BookOpen, label: 'Recipes', onClick: openRecipes },
     { icon: HardDrive, label: 'System Monitor', onClick: openStorage },
     { icon: Settings, label: 'Settings', onClick: openSettings },
   ]
 
   const quickActions: Array<{ label: string; icon: typeof LayoutDashboard; color: string; onClick: () => void }> = [
-    { label: 'Create New\nVideo', icon: Play, color: '#38bdf8', onClick: () => goMode('studio') },
-    { label: 'Open Project', icon: Clapperboard, color: '#c026d3', onClick: () => goMode('editor') },
-    { label: 'Manage\nAI Agents', icon: Bot, color: '#2dd4bf', onClick: () => goMode('director') },
+    { label: 'Create New\nVideo', icon: Play, color: '#38bdf8', onClick: () => openStudioCreation('video') },
+    { label: 'Open Editor', icon: Scissors, color: '#c026d3', onClick: () => goMode('editor') },
+    { label: 'Create New\nImage', icon: ImagePlus, color: '#2dd4bf', onClick: () => openStudioCreation('image') },
     { label: 'Browse Assets', icon: Boxes, color: '#f59e0b', onClick: openLoras },
-    { label: 'Run Workflow', icon: Settings, color: '#22d3ee', onClick: () => goMode('smart-shot-2') },
-    { label: 'Explore Tools', icon: Wand2, color: '#a855f7', onClick: openRecipes },
+    { label: 'Open Smart Shot', icon: Workflow, color: '#22d3ee', onClick: () => goMode('smart-shot-2') },
+    { label: 'Recipes', icon: BookOpen, color: '#a855f7', onClick: openRecipes },
+    { label: 'Chat', icon: MessageCircle, color: '#8b5cf6', onClick: () => openStudioTool('chat') },
+    { label: 'Camera', icon: Camera, color: '#14b8a6', onClick: () => openStudioTool('camera') },
+    { label: 'Actions', icon: PersonStanding, color: '#fb923c', onClick: () => openStudioTool('actions') },
+    { label: 'Negative\nPrompts', icon: Ban, color: '#f87171', onClick: () => openStudioTool('negative-prompts') },
+    { label: 'Music', icon: Music, color: '#f472b6', onClick: () => openStudioTool('music') },
+    { label: 'Scenes', icon: MapPin, color: '#a3e635', onClick: () => openStudioTool('venues') },
   ]
 
   return (
@@ -280,7 +304,12 @@ export function Dashboard() {
               <div className="grid grid-cols-2 gap-2">
                 <StatRing percent={cpu?.percent ?? 0} color="#22c55e" label="CPU" value={`${Math.round(cpu?.percent ?? 0)}%`} />
                 <StatRing percent={ram?.percent ?? 0} color="#3b82f6" label="Memory" value={`${Math.round(ram?.percent ?? 0)}%`} />
-                <StatRing percent={gpu?.available ? gpu.percent : 0} color="#a855f7" label="GPU" value={gpu?.available ? `${Math.round(gpu.percent)}%` : '—'} />
+                <StatRing
+                  percent={gpu?.temperature_celsius == null ? 0 : Math.min(100, Math.max(0, gpu.temperature_celsius))}
+                  color="#a855f7"
+                  label="GPU Temp"
+                  value={gpu?.temperature_celsius == null ? '—' : `${Math.round(gpu.temperature_celsius)}°C`}
+                />
                 <StatRing percent={gpu?.available ? gpu.vram_percent : 0} color="#f97316" label="VRAM" value={gpu?.available ? `${Math.round(gpu.vram_percent)}%` : '—'} />
               </div>
             </div>
@@ -325,7 +354,7 @@ export function Dashboard() {
               {workspaces.length === 0 ? (
                 <p className="text-[12px] text-text-muted">No workspaces yet.</p>
               ) : (
-                <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
+                <div className="grid grid-cols-2 gap-3 sm:grid-cols-[repeat(auto-fill,minmax(8.5rem,1fr))]">
                   {workspaces.map(w => {
                     const preview = previews[w.name]
                     const thumbUrl = preview?.type === 'video' ? (getVideoPosterUrl(preview.url, 480) ?? preview.url)
@@ -334,8 +363,11 @@ export function Dashboard() {
                     return (
                       <button
                         key={w.name}
-                        onClick={() => { switchWorkspace(w.name); goMode('studio') }}
-                        className={`flex flex-col gap-2 rounded-xl border p-3 text-left transition-colors ${
+                        onClick={() => {
+                          void switchWorkspace(w.name)
+                          openStudioCreation(preview?.type === 'image' ? 'image' : 'video')
+                        }}
+                        className={`flex min-w-0 max-w-40 flex-col gap-2 rounded-xl border p-3 text-left transition-colors ${
                           w.name === activeWorkspace ? 'border-accent-blue bg-accent-blue/10' : 'border-border hover:bg-bg-hover'
                         }`}
                       >
@@ -387,9 +419,10 @@ export function Dashboard() {
                   )}
                   What's New
                 </div>
-                <p className="text-[12px] text-text-secondary">
-                  A refreshed home dashboard, new wave backgrounds for Studio tools, and a renamed Scenes tab.
-                </p>
+                <ul className="list-disc space-y-1 pl-4 text-[12px] text-text-secondary">
+                  <li>Refreshed home dashboard with updated shortcuts and narrower workspace cards. Studio tools have new wave backgrounds, and Venues is now Scenes.</li>
+                  <li>Camera search and a categorized Negative Prompts tab. Add, edit, or delete custom types in Camera, Actions, Negative Prompts, and Music.</li>
+                </ul>
               </div>
             </DashboardPanel>
             <figure className="relative isolate flex min-h-[142px] min-w-0 items-center overflow-hidden rounded-2xl border border-[#5875ae] bg-[#071225] px-10 py-10 sm:pl-12">

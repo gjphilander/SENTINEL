@@ -1,6 +1,6 @@
 """Lightweight live system telemetry for the hardware-status indicators.
 
-Returns plain JSON numbers (CPU %, RAM, GPU utilization + VRAM) cheaply
+Returns plain JSON numbers (CPU %, RAM, GPU temperature/utilization + VRAM) cheaply
 enough to be polled every ~2 seconds by the frontend. This is the JSON
 counterpart to the Gradio-era ``shared/utils/stats.py`` (which returns
 HTML and blocks 1s on CPU sampling) — kept separate so the polled
@@ -64,6 +64,7 @@ def get_live_stats() -> dict:
     # ---- GPU (NVIDIA / NVML) -----------------------------------------
     gpu_available = False
     gpu_percent = vram_used_gb = vram_total_gb = vram_percent = 0.0
+    gpu_temperature_celsius = None
     gpu_backend = "none"
     gpu_name = ""
     gpu_utilization_available = False
@@ -80,6 +81,10 @@ def get_live_stats() -> dict:
             vram_used_gb = mem.used / (1024 ** 3)
             vram_total_gb = mem.total / (1024 ** 3)
             vram_percent = (mem.used / mem.total) * 100.0 if mem.total else 0.0
+            temperature = pynvml.nvmlDeviceGetTemperature(
+                handle, pynvml.NVML_TEMPERATURE_GPU
+            )
+            gpu_temperature_celsius = float(temperature)
             gpu_available = True
             gpu_backend = "cuda"
             gpu_utilization_available = True
@@ -139,6 +144,10 @@ def get_live_stats() -> dict:
             "utilization_available": gpu_utilization_available,
             "percent": round(gpu_percent, 1),
             "compute_percent": round(gpu_compute_percent, 1),
+            "temperature_celsius": (
+                round(gpu_temperature_celsius, 1)
+                if gpu_temperature_celsius is not None else None
+            ),
             "vram_used_gb": round(vram_used_gb, 2),
             "vram_total_gb": round(vram_total_gb, 2),
             "vram_percent": round(vram_percent, 1),

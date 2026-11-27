@@ -1,5 +1,11 @@
 # Changelog
 
+## [2.5.0] — 2026-11-27
+
+- Updated the home dashboard with Open Editor, Create New Image, Open Smart Shot, and Recipes shortcuts, matching icons, and narrower workspace previews. Create New Image opens Studio's Image tab with the Generate workflow selected.
+- Added Camera search and a categorized Negative Prompts tab. Negative Prompt presets insert editable “Avoid …” instructions in Studio and skip repeated terms.
+- Added custom types to Camera, Actions, Negative Prompts, and Music. Save an entry under a category, edit or move it, or confirm its deletion. Add stays available while the library loads, and a failed save keeps the draft open.
+
 ## [2.0.0] — 2026-11-27
 
 - Added a home dashboard with system stats, quick actions, workspace previews, and recent activity.

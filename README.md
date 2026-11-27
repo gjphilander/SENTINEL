@@ -144,6 +144,10 @@ Runtime upgrades are explicit menu actions. A missing performance-runtime marker
 does not automatically run Update when you open the launcher. If offered,
 **Start with Compatibility Runtime** keeps the existing runtime available.
 
+### v2.5.0 (2026-11-27)
+
+Updated Dashboard shortcuts and workspace previews, added Camera search and categorized Negative Prompts, and made custom types editable across the four Studio prompt libraries. See the [changelog](CHANGELOG.md#250--2026-11-27) for details.
+
 ### v2.0.0 (2026-11-27)
 
 Added the SENTINEL home dashboard, refreshed seven Studio tool backgrounds, and renamed the Venues tab to Scenes. See the [changelog](CHANGELOG.md) for details.

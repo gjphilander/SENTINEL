@@ -178,6 +178,10 @@ Previews show approximate intermediate output, with reduced resolution and frame
 
 ## Prompt and actions
 
+**Camera**, **Actions**, **Negative Prompts**, and **Music** let you search by type name, category, or prompt text. Select **Add custom type**, choose an existing category, and enter a name and prompt. On a custom card, use **Edit** to change its name, prompt, or category, or **Delete** and confirm to remove it. Saved types use the library’s **Copy** and **Insert** actions and remain available after a restart or a port change.
+
+Open **Negative Prompts** next to **Actions** to browse presets for anatomy, image artifacts, video motion, and other common issues. **Copy** copies the preset text. **Insert** adds an editable “Avoid …” instruction to the visible Studio prompt, including for models such as MiniMax H3 that accept restrictions in the main prompt. In Multi-clip, it updates the shared prompt or each clip prompt. Repeated terms are skipped.
+
 The prompt fills the available composition area without a label or expand button. It grows to fit longer scripts and shrinks again when text is removed, without its own scrollbar. Scroll anywhere over the prompt or references to move through the shared sidebar area, including the mode controls at the top. Its text width stays steady as content grows or background status updates arrive. The active caret line stays visible while typing or navigating a long script.
 
 The magic button at the bottom-right runs **Enhance** now and leaves the result available for review and editing. For H3, one adaptive writer preserves specified events, identities, restrictions and exact speech while developing what the brief leaves open. A short mountain-fight concept can become a complete scene with distinct fighters, connected choreography, motivated camera coverage and practical sound. A detailed timed script keeps its story and ending. A requested conversation receives dialogue sized to the selected duration; visual action alone does not request speech.
