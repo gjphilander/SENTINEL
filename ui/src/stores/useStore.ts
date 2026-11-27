@@ -2335,6 +2335,10 @@ interface AppState {
   storageDashboardOpen: boolean
   setStorageDashboardOpen: (open: boolean) => void
 
+  // Home dashboard overlay (system overview, quick actions, workspaces)
+  dashboardHomeOpen: boolean
+  setDashboardHomeOpen: (open: boolean) => void
+
   // Worlds panel visibility is transient; the feature opt-in is server-backed.
   worldsOpen: boolean
   setWorldsOpen: (open: boolean) => void
@@ -13728,6 +13732,9 @@ export const useStore = create<AppState>((set, get) => ({
 
   storageDashboardOpen: false,
   setStorageDashboardOpen: (open) => set({ storageDashboardOpen: open }),
+  // Opens on launch — SENTINEL's default landing screen.
+  dashboardHomeOpen: true,
+  setDashboardHomeOpen: (open) => set({ dashboardHomeOpen: open }),
   worldsOpen: false,
   setWorldsOpen: (open) => set({ worldsOpen: open && get().servicesConfig?.worlds_enabled === true }),
 
