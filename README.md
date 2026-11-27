@@ -146,7 +146,7 @@ does not automatically run Update when you open the launcher. If offered,
 
 ### v2.5.0 (2026-11-27)
 
-Updated Dashboard shortcuts and workspace previews, added Camera search and categorized Negative Prompts, and made custom types editable across the four Studio prompt libraries. See the [changelog](CHANGELOG.md#250--2026-11-27) for details.
+Added a refreshed Dashboard with wave backgrounds, narrower workspace cards, system overview, and shortcuts for Studio creation, Chat, prompt tools, Smart Shot, Recipes, and the Editor. Create New Video and Create New Image select the matching creation panel and top gallery tab. Workspace cards do the same from their latest image or video preview. The Dashboard reports NVIDIA GPU temperature when NVML exposes it. Also added Camera search, categorized Negative Prompts, and editable custom types across the four Studio prompt libraries. See the [changelog](CHANGELOG.md#250--2026-11-27) for details.
 
 ### v2.0.0 (2026-11-27)
 
@@ -225,6 +225,12 @@ After clicking **Start**, the launcher shows an **Open Web UI** button once the 
 - **Main workspace** — generated outputs, Director pipeline status, or the full Editor canvas and timeline
 - **Settings drawer** (gear icon) — model visibility, performance auto-tune, services (LLM, API keys, NSFW, theme)
 - **Pinokio menu** — Update, Reset, Install Inpaint Support, LoRA folder shortcuts
+
+### Dashboard
+
+Open **Dashboard** from the home control to see recent activity, workspaces, queue access, and a live system overview. The GPU ring shows the NVIDIA core temperature in °C when NVML provides it. Intel XPU telemetry currently leaves that ring unavailable because PyTorch's XPU API does not expose a temperature sensor.
+
+Use **Quick Actions** to open Video or Image creation, Editor, Smart Shot, Recipes, Chat, Camera, Actions, Negative Prompts, Music, or Scenes. **Create New Video** and **Create New Image** open the matching Studio creation panel and select the matching **Videos** or **Images** gallery tab. Clicking a workspace switches to it and opens Image creation for an image preview or Video creation for a video, audio, or empty workspace.
 
 ### Ollama chat and video prompts
 

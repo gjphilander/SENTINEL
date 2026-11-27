@@ -2,7 +2,8 @@
 
 ## [2.5.0] — 2026-11-27
 
-- Updated the home dashboard with Open Editor, Create New Image, Open Smart Shot, and Recipes shortcuts, matching icons, and narrower workspace previews. Create New Image opens Studio's Image tab with the Generate workflow selected.
+- Updated the home dashboard with Open Editor, Create New Image, Open Smart Shot, Recipes, Chat, Camera, Actions, Negative Prompts, Music, and Scenes shortcuts, matching icons, and narrower workspace previews. Video and Image actions select the matching creation panel and gallery tab. Workspace cards select Image creation for image previews and Video creation for video, audio, or empty workspaces.
+- Added NVIDIA GPU core-temperature telemetry to Dashboard System Overview when NVML exposes it. Intel XPU temperature remains unavailable because its current telemetry API does not expose a sensor reading.
 - Added Camera search and a categorized Negative Prompts tab. Negative Prompt presets insert editable “Avoid …” instructions in Studio and skip repeated terms.
 - Added custom types to Camera, Actions, Negative Prompts, and Music. Save an entry under a category, edit or move it, or confirm its deletion. Add stays available while the library loads, and a failed save keeps the draft open.
 

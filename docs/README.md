@@ -62,6 +62,7 @@ Start with the [README](../README.md) for installation and the feature overview.
 
 ## Updates and development
 
+- [SENTINEL and Maestro comparison](SENTINEL-vs-Maestro.md) — documented scope, shared foundation, and fork-specific additions as of 2026-11-27.
 - [Technical integration records](technical/README.md) and [testing guides](testing/README.md). — every dated update announcement, including those summarized in the README.
 - [WanGP October ports](WanGP-October-2026-Ports.md) — first-batch scope and validation limits.
 - [Detailed changelog](../CHANGELOG.md) — development changes and release entries. — features, upgrade behavior, validation scope and the one-time Graphite Dark introduction. — port scope, validation and testing instructions. — previous Main release behavior and known limits.
