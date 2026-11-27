@@ -22,6 +22,7 @@ cache/
 # in place and we don't want to clobber their changes on update or
 # track per-machine differences in the repo.
 ENVIRONMENT
+/.ENVIRONMENT
 
 # Internal release-readiness checklist — not for public consumption.
 # Kept locally for the maintainer's reference; not shipped via git.
