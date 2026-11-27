@@ -66,24 +66,6 @@ module.exports = async (kernel) => {
       },
       ...runtimeGuard,
       {
-        when: xpuSelected,
-        // XPU: Recheck driver/runtime visibility and numerical kernels before
-        // the backend creates model state on the device.
-        method: "shell.run",
-        params: {
-          venv: selectedEnv,
-          venv_python: selectedPython,
-          path: "app",
-          env: {
-            SENTINEL_DEVICE: "xpu",
-            ONEAPI_DEVICE_SELECTOR: "{{envs.ONEAPI_DEVICE_SELECTOR || 'level_zero:gpu'}}",
-            SYCL_CACHE_PERSISTENT: "{{envs.SYCL_CACHE_PERSISTENT || '1'}}",
-            PYTORCH_ENABLE_XPU_FALLBACK: "{{envs.PYTORCH_ENABLE_XPU_FALLBACK || '1'}}",
-          },
-          message: "python scripts/xpu_preflight.py",
-        },
-      },
-      {
         when: "{{exists('app/settings/remote_access.json')}}",
         method: "json.get",
         params: {
@@ -145,9 +127,8 @@ module.exports = async (kernel) => {
           env: {
             SERVER_PORT: port,
             SENTINEL_LAUNCHER_SCRIPT: "start.js",
-            // XPU: Resolve from Pinokio GPU metadata or the installed runtime marker.
+            // launch.py runs the XPU preflight before importing Torch.
             SENTINEL_DEVICE: `{{${xpuSelected.slice(2, -2)} ? 'xpu' : ''}}`,
-            ONEAPI_DEVICE_SELECTOR: "{{envs.ONEAPI_DEVICE_SELECTOR || 'level_zero:gpu'}}",
             SYCL_CACHE_PERSISTENT: "{{envs.SYCL_CACHE_PERSISTENT || '1'}}",
             PYTORCH_ENABLE_XPU_FALLBACK: "{{envs.PYTORCH_ENABLE_XPU_FALLBACK || '1'}}",
           },

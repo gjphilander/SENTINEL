@@ -3,12 +3,59 @@
 from __future__ import annotations
 
 import os
+import re
+import subprocess
 import sys
 import traceback
+from pathlib import Path
 
 
-if os.environ.get("SENTINEL_DEVICE", "").strip().lower() == "xpu":
-    # XPU: match the Level Zero defaults used by the actual app process.
+_DEFAULT_SELECTOR = "level_zero:gpu"
+_COMPATIBILITY_SELECTOR = "level_zero:gpu;opencl:gpu"
+_ARC_PRO_B60 = re.compile(r"^device=.*\bArc\b.*\bB60\b", re.IGNORECASE | re.MULTILINE)
+
+
+def _probe(selector: str) -> subprocess.CompletedProcess[str]:
+    # SYCL reads its selector during initialization. Each attempt needs a fresh process.
+    return subprocess.run(
+        [sys.executable, "-B", "-u", str(Path(__file__).resolve()), "--probe"],
+        env={**os.environ, "ONEAPI_DEVICE_SELECTOR": selector},
+        stdout=subprocess.PIPE,
+        stderr=subprocess.STDOUT,
+        text=True,
+        errors="replace",
+    )
+
+
+def select_xpu_device() -> str | None:
+    configured = os.environ.get("ONEAPI_DEVICE_SELECTOR")
+    selector = configured or _DEFAULT_SELECTOR
+    result = _probe(selector)
+
+    if not configured and (result.returncode or _ARC_PRO_B60.search(result.stdout)):
+        print("Checking Intel XPU with Level Zero and OpenCL enabled.", flush=True)
+        compatibility = _probe(_COMPATIBILITY_SELECTOR)
+        if compatibility.returncode == 0:
+            selector, result = _COMPATIBILITY_SELECTOR, compatibility
+        elif result.returncode == 0:
+            print("The compatibility check did not pass. Using the verified Level Zero setup.")
+        else:
+            print(f"XPU preflight exit status for {selector}: {result.returncode}", file=sys.stderr)
+            print(result.stdout, end="", file=sys.stderr)
+            selector, result = _COMPATIBILITY_SELECTOR, compatibility
+
+    print(result.stdout, end="", file=sys.stderr if result.returncode else sys.stdout, flush=True)
+    if result.returncode:
+        print(f"XPU preflight exit status for {selector}: {result.returncode}", file=sys.stderr)
+        print("See the XPU troubleshooting section in the SENTINEL README.", file=sys.stderr)
+        return None
+
+    print(f"ONEAPI_DEVICE_SELECTOR={selector}", flush=True)
+    return selector
+
+
+def _check_device() -> int:
+    # Match the Level Zero defaults used by the app process.
     if os.environ.get("SENTINEL_XPU_IMMEDIATE_COMMANDLISTS", "").strip().lower() in (
         "1", "true", "yes", "on"
     ):
@@ -18,8 +65,6 @@ if os.environ.get("SENTINEL_DEVICE", "").strip().lower() == "xpu":
     if os.environ.get("SENTINEL_XPU_DEBUG_SYNC") == "1":
         os.environ["SYCL_LAUNCH_BLOCKING"] = "1"
 
-
-def main() -> int:
     try:
         import torch
 
@@ -81,4 +126,6 @@ def main() -> int:
 
 
 if __name__ == "__main__":
-    raise SystemExit(main())
+    if sys.argv[1:] == ["--probe"]:
+        raise SystemExit(_check_device())
+    raise SystemExit(0 if select_xpu_device() else 1)

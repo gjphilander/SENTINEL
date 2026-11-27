@@ -15,6 +15,14 @@ Environment variables:
 
 import os
 if os.environ.get("SENTINEL_DEVICE", "").strip().lower() == "xpu":
+    if __name__ == "__main__":
+        from scripts.xpu_preflight import select_xpu_device
+
+        _xpu_selector = select_xpu_device()
+        if _xpu_selector is None:
+            raise SystemExit(1)
+        os.environ["ONEAPI_DEVICE_SELECTOR"] = _xpu_selector
+
     # XPU: Keep the Level Zero command-list workaround opt-in. It fixes some
     # Arc command-submission failures, but has caused repeated-video failures
     # on Windows in other PyTorch XPU workloads.

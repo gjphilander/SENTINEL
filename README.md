@@ -98,6 +98,16 @@ The preflight checks the driver and PyTorch XPU runtime with matmul and SDPA ope
 
 ### XPU troubleshooting
 
+The preflight tries Level Zero first. A detected Arc Pro B60 or a failed Level Zero check triggers a second check with both Level Zero and OpenCL enabled. SENTINEL uses that selector only if it passes both GPU tests. An explicit `ONEAPI_DEVICE_SELECTOR` takes precedence.
+
+To set the selector manually in Pinokio, open SENTINEL's **Configure** tab and add or replace this line in the app's `ENVIRONMENT` file.
+
+```dotenv
+ONEAPI_DEVICE_SELECTOR=level_zero:gpu;opencl:gpu
+```
+
+Save the file and start SENTINEL again. This setting makes both Level Zero and OpenCL GPU devices available to SYCL.
+
 If preflight fails, update the Intel Arc driver, confirm the Level Zero runtime sees the GPU, then check that `torch.__version__` includes `+xpu` and `torch.xpu.is_available()` is true. On Linux, check render-node permissions and use `ONEAPI_DEVICE_SELECTOR=level_zero:0` to select a specific card. On Windows, install the current Intel Arc Pro driver and restart Pinokio after driver installation.
 
 To verify on an Arc Pro B70, run `python scripts/xpu_preflight.py` from the `app` directory with `env-xpu` activated in Pinokio's terminal. On Windows, you can also run `env-xpu\Scripts\python.exe scripts\xpu_preflight.py` from `app`. Start SENTINEL and confirm the preflight passes before trying a model. Exercise image, video, audio, preprocessing, and editor workflows separately; support varies by model. Report the model, driver version, PyTorch version, and the first failing traceback when a path reaches a CUDA-only operation.

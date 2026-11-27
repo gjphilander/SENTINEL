@@ -41,7 +41,6 @@ module.exports = async (kernel) => {
         venv_python: runtime.python,
         path: "app",
         ...(intelXpu ? { env: {
-          ONEAPI_DEVICE_SELECTOR: "{{envs.ONEAPI_DEVICE_SELECTOR || 'level_zero:gpu'}}",
           SYCL_CACHE_PERSISTENT: "{{envs.SYCL_CACHE_PERSISTENT || '1'}}",
           PYTORCH_ENABLE_XPU_FALLBACK: "{{envs.PYTORCH_ENABLE_XPU_FALLBACK || '1'}}",
         } } : {}),

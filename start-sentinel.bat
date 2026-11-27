@@ -22,24 +22,17 @@ set "PYTHONHOME="
 set "PYTHONPATH="
 set "PYTHONNOUSERSITE=1"
 set "PATH=%RUNTIME%\Scripts;%RUNTIME%\Library\bin;%APP%\ffmpeg_bins;%PATH%"
-if not defined ONEAPI_DEVICE_SELECTOR set "ONEAPI_DEVICE_SELECTOR=level_zero:gpu"
 if not defined PYTORCH_ENABLE_XPU_FALLBACK set "PYTORCH_ENABLE_XPU_FALLBACK=1"
 if not defined SERVER_PORT set "SERVER_PORT=7861"
 set "SERVER_NAME=127.0.0.1"
 set "SENTINEL_OPEN_BROWSER=1"
 pushd "%APP%" || goto wrong_folder
 echo Using "%RUNTIME%\Scripts\python.exe"
-"%RUNTIME%\Scripts\python.exe" -B scripts\xpu_preflight.py
-if errorlevel 1 goto gpu_failed
 "%RUNTIME%\Scripts\python.exe" launch.py
 set "rc=%errorlevel%"
 popd
 if not "%rc%"=="0" pause
 exit /b %rc%
-:gpu_failed
-popd
-echo The local Intel GPU check failed. Review the error above.
-goto failed
 :wrong_folder
 echo Place this launcher beside VERSION in the SENTINEL.git 1.0.0 folder.
 goto failed
