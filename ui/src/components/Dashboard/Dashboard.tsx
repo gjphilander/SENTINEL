@@ -1,4 +1,4 @@
-import { useEffect, useId, useState, type ReactNode } from 'react'
+import { useEffect, useState, type ReactNode } from 'react'
 import {
   X, LayoutDashboard, Bot, Clapperboard, Workflow, Scissors, Boxes, Globe,
   Sparkles, HardDrive, Settings, Zap, Activity, Gift, ArrowRight,
@@ -6,6 +6,7 @@ import {
 } from 'lucide-react'
 import { useStore } from '../../stores/useStore'
 import { GlobalQueuePopover } from '../GlobalQueuePopover'
+import { PanelWaves } from '../shared/PanelWaves'
 import { fetchOutputs } from '../../api/client'
 import { getVideoPosterUrl } from '../../lib/thumbnailCache'
 import type { AppMode } from '../../types'
@@ -28,27 +29,6 @@ function relativeTime(epochSeconds: number): string {
   return `${Math.floor(diff / (86400 * 30))}mo ago`
 }
 
-function DashboardWaves({ color, endColor = color, className }: {
-  color: string; endColor?: string; className: string
-}) {
-  const gradientId = useId()
-  const stroke = `url(#${gradientId})`
-
-  return (
-    <svg aria-hidden="true" viewBox="0 0 224 36" preserveAspectRatio="none" className={className}>
-      <defs>
-        <linearGradient id={gradientId} x1="0" y1="0" x2="1" y2="0">
-          <stop offset="0%" stopColor={color} stopOpacity="0" />
-          <stop offset="50%" stopColor={color} stopOpacity="0.9" />
-          <stop offset="100%" stopColor={endColor} stopOpacity="0" />
-        </linearGradient>
-      </defs>
-      <path d="M0 22 Q 28 4 56 22 T 112 22 T 168 22 T 224 22" fill="none" stroke={stroke} strokeWidth="2.5" />
-      <path d="M0 29 Q 28 15 56 29 T 112 29 T 168 29 T 224 29" fill="none" stroke={stroke} strokeWidth="1.5" opacity="0.5" />
-    </svg>
-  )
-}
-
 function DashboardPanel({ accent, children, className = '' }: {
   accent: string; children: ReactNode; className?: string
 }) {
@@ -65,7 +45,7 @@ function DashboardPanel({ accent, children, className = '' }: {
             linear-gradient(145deg, color-mix(in srgb, ${accent} 15%, transparent), transparent 55%)`,
         }}
       >
-        <DashboardWaves color={accent} className="absolute inset-x-0 -bottom-1 h-12 w-full opacity-75" />
+        <PanelWaves color={accent} className="absolute inset-x-0 -bottom-1 h-12 w-full opacity-75" />
       </div>
       {children}
     </div>
@@ -255,9 +235,9 @@ export function Dashboard() {
             className="pointer-events-none absolute inset-x-0 bottom-0 h-20"
             style={{ background: 'radial-gradient(circle at 50% 100%, color-mix(in srgb, var(--color-accent-blue) 25%, transparent) 0%, transparent 70%)' }}
           />
-          <span className="relative text-[11px] font-bold text-accent-blue">Version {appVersion || '1.0.0'}</span>
+          {appVersion && <span className="relative text-[11px] font-bold text-accent-blue">Version {appVersion}</span>}
           <span className="relative text-[10px] italic text-text-muted">Evolving. Always.</span>
-          <DashboardWaves color="var(--color-accent-blue)" endColor="#a855f7" className="relative mt-2 h-8 w-full" />
+          <PanelWaves color="var(--color-accent-blue)" endColor="#a855f7" className="relative mt-2 h-8 w-full" />
         </div>
       </aside>
 
@@ -400,14 +380,15 @@ export function Dashboard() {
               <Gift size={20} className="text-accent-blue shrink-0 mt-0.5" />
               <div>
                 <div className="flex items-center gap-2 text-[12px] font-medium text-text-secondary mb-1">
-                  <span className="px-1.5 py-0.5 rounded bg-accent-blue/15 text-accent-blue text-[10px] font-semibold">
-                    v{appVersion || '1.0.0'}
-                  </span>
+                  {appVersion && (
+                    <span className="px-1.5 py-0.5 rounded bg-accent-blue/15 text-accent-blue text-[10px] font-semibold">
+                      v{appVersion}
+                    </span>
+                  )}
                   What's New
                 </div>
                 <p className="text-[12px] text-text-secondary">
-                  First release of SENTINEL as its own independent project — rebranded UI, default theme,
-                  and its own update channel, carrying every feature forward.
+                  A refreshed home dashboard, new wave backgrounds for Studio tools, and a renamed Scenes tab.
                 </p>
               </div>
             </DashboardPanel>

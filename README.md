@@ -134,6 +134,10 @@ Runtime upgrades are explicit menu actions. A missing performance-runtime marker
 does not automatically run Update when you open the launcher. If offered,
 **Start with Compatibility Runtime** keeps the existing runtime available.
 
+### v2.0.0 (2026-11-27)
+
+Added the SENTINEL home dashboard, refreshed seven Studio tool backgrounds, and renamed the Venues tab to Scenes. See the [changelog](CHANGELOG.md) for details.
+
 ### v1.0.0 (2026-11-26)
 
 First independent SENTINEL release. Forked from my own actively-developed

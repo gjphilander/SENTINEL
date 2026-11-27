@@ -276,7 +276,7 @@ export function VenueScenePanel() {
   }
 
   return (
-    <section aria-label="Venue Scene Builder" className="flex min-h-0 min-w-0 flex-1 flex-col bg-bg-primary">
+    <section aria-label="Scene Builder" className="flex min-h-0 min-w-0 flex-1 flex-col">
       <header className="shrink-0 border-b border-border bg-bg-secondary px-3 py-3 md:px-5">
         <div className="mx-auto max-w-5xl">
           <h2 className="text-sm font-semibold text-text-primary">Scene Builder</h2>

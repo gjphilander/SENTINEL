@@ -1,5 +1,11 @@
 # Changelog
 
+## [2.0.0] — 2026-11-27
+
+- Added a home dashboard with system stats, quick actions, workspace previews, and recent activity.
+- Refreshed the dashboard with colored wave backgrounds, larger activity markers, and an illustrated quote card.
+- Added distinct wave backgrounds to seven Studio tools, renamed the Venues tab to Scenes, and fixed Chat's layout on narrow screens.
+
 ## [1.0.0] — 2026-11-26
 
 First release of SENTINEL as an independent project, forked from my `Maestro-IntelArc` fork of [Blizaine/Maestro](https://github.com/Blizaine/Maestro). Starting a clean history here so future releases are SENTINEL's own; the full prior history (as Maestro-IntelArc) remains public at [gjphilander/Maestro-IntelArc](https://github.com/gjphilander/Maestro-IntelArc) with credit to the original project.

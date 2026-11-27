@@ -16,7 +16,7 @@ const tabs: { value: MediaFilter; label: string; shortLabel: string; icon?: stri
   { value: 'camera', label: 'Camera', shortLabel: 'Camera' },
   { value: 'actions', label: 'Actions', shortLabel: 'Actions' },
   { value: 'music', label: 'Music', shortLabel: 'Music' },
-  { value: 'venues', label: 'Venues', shortLabel: 'Venues' },
+  { value: 'venues', label: 'Scenes', shortLabel: 'Scenes' },
   { value: 'captions', label: 'Auto Captions', shortLabel: 'Captions' },
 ]
 

@@ -17,6 +17,7 @@ import { GenerationPreview } from './GenerationPreview'
 import { JobSettingsDetails } from './JobSettingsDetails'
 import { GlobalQueuePopover } from '../GlobalQueuePopover'
 import { ComfyUIWorkflowDialogHost } from '../Sidebar/ComfyUIWorkflowDialog'
+import { PanelWaves } from '../shared/PanelWaves'
 import { useStore } from '../../stores/useStore'
 import { useIsMobileSidecar } from '../../lib/useIsMobile'
 import { captureGallerySourceImages } from '../../lib/galleryInputs'
@@ -24,7 +25,17 @@ import { createGalleryViewerSurface } from '../../lib/galleryFullscreen'
 import { toggleFavorite as saveFavorite } from '../../api/client'
 import { formatEstimatedClock, formatEtaDuration } from '../../lib/format'
 import { PROMPT_ENHANCEMENT_ACTIVITY } from '../../lib/promptEnhancementActivity'
-import type { GenerationJob, OutputFile } from '../../types'
+import type { GenerationJob, MediaFilter, OutputFile } from '../../types'
+
+const TOOL_ACCENTS: Partial<Record<MediaFilter, string>> = {
+  compress: '#38bdf8',
+  chat: '#a78bfa',
+  camera: '#2dd4bf',
+  actions: '#fb923c',
+  music: '#f472b6',
+  venues: '#a3e635',
+  captions: '#facc15',
+}
 
 type ViewerSession = {
   id: string
@@ -634,6 +645,7 @@ export function MainContent() {
     }
   }, [isMobile])
   const mediaFilter = useStore(s => s.mediaFilter)
+  const toolAccent = TOOL_ACCENTS[mediaFilter]
   const outputs = useStore(s => s.filteredOutputs())
   const outputsTotal = useStore(s => s.outputsTotal)
   const rootOutputsLoaded = useStore(s => s.outputs.length)
@@ -1134,7 +1146,23 @@ export function MainContent() {
       </div>
 
       {/* Content area: feed + thumbnails */}
-      <div data-testid="gallery-content" className="flex-1 min-h-0 flex flex-row gap-0 overflow-hidden relative">
+      <div data-testid="gallery-content" className={`flex-1 min-h-0 flex flex-row gap-0 overflow-hidden relative ${toolAccent ? 'isolate bg-bg-primary' : ''}`}>
+        {toolAccent && (
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0 -z-10"
+            style={{
+              color: toolAccent,
+              background: `radial-gradient(ellipse 90% 78% at 62% 105%, color-mix(in srgb, ${toolAccent} 34%, transparent), transparent 86%),
+                linear-gradient(145deg, color-mix(in srgb, ${toolAccent} 12%, transparent), transparent 54%)`,
+            }}
+          >
+            <PanelWaves
+              color={toolAccent}
+              className="absolute inset-x-0 bottom-[9%] h-1/3 max-h-60 w-full opacity-70 drop-shadow-[0_0_8px_currentColor] [&_path]:[vector-effect:non-scaling-stroke]"
+            />
+          </div>
+        )}
         <CaptionPanel hidden={mediaFilter !== 'captions'} />
         {mediaFilter === 'chat' ? (
           <OllamaChatPanel />

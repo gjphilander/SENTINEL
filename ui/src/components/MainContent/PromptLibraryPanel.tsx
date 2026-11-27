@@ -61,7 +61,7 @@ export function PromptLibraryPanel({
   }
 
   return (
-    <section aria-labelledby={titleId} className="flex min-w-0 flex-1 flex-col bg-bg-primary">
+    <section aria-labelledby={titleId} className="flex min-w-0 flex-1 flex-col">
       <header className="border-b border-border bg-bg-secondary px-3 py-3 md:px-5">
         <div className="mx-auto max-w-6xl">
           <div className="flex flex-wrap items-center justify-between gap-2">

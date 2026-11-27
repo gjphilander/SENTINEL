@@ -307,7 +307,7 @@ export function OllamaChatPanel() {
   }
 
   return (
-    <section className="flex min-h-0 min-w-0 flex-1 overflow-hidden bg-bg-primary">
+    <section className="flex min-h-0 min-w-0 flex-1 flex-col overflow-hidden md:flex-row">
       <aside className="flex max-h-40 w-full shrink-0 flex-col border-b border-border bg-bg-secondary md:max-h-none md:w-60 md:border-b-0 md:border-r">
         <div className="flex items-center justify-between gap-2 border-b border-border px-3 py-3">
           <div className="flex min-w-0 items-center gap-2">

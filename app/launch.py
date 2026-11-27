@@ -416,7 +416,19 @@ from services.ui_delivery import UIStartupGZipMiddleware
 # filters. Install early, then idempotently confirm it again before startup.
 install_quiet_access_filter()
 
-api = FastAPI(title="SENTINEL API", version="1.0.0")
+
+def _read_app_version() -> str:
+    """SENTINEL release version from the repo-root VERSION file."""
+    try:
+        vpath = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "VERSION")
+        with open(vpath, "r", encoding="utf-8") as f:
+            return f.read().strip()
+    except OSError:
+        return ""
+
+
+_APP_VERSION = _read_app_version()
+api = FastAPI(title="SENTINEL API", version=_APP_VERSION or "unknown")
 api.add_middleware(UIStartupGZipMiddleware)
 api.add_event_handler("startup", configure_http_runtime)
 
@@ -7395,19 +7407,6 @@ def delete_preset(preset_id: str):
         raise HTTPException(status_code=404, detail="Preset not found")
     _save_presets(new_presets)
     return {"deleted": preset_id}
-
-
-def _read_app_version() -> str:
-    """SENTINEL release version from the repo-root VERSION file."""
-    try:
-        vpath = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "VERSION")
-        with open(vpath, "r", encoding="utf-8") as f:
-            return f.read().strip()
-    except OSError:
-        return ""
-
-
-_APP_VERSION = _read_app_version()
 
 
 @api.get("/api/v1/system-config")
